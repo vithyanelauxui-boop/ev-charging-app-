@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import PrimaryButton from './PrimaryButton'
 
 const TIME_SLOTS = [
   '5:30 – 6:30 PM',
@@ -93,17 +94,7 @@ export default function TimePickerSheet({ visible, currentSlot, onSelect, onClos
 
         {/* Confirm button */}
         <div className="px-5 pb-8">
-          <button
-            onClick={handleConfirm}
-            className="w-full h-[52px] rounded-[14px] text-white text-[16px] font-semibold active:scale-[0.98] transition-transform"
-            style={{
-              background: 'linear-gradient(135deg, #0121ff 0%, #0119cc 100%)',
-              fontFamily: 'Geist, sans-serif',
-              boxShadow: '0 4px 16px rgba(1,33,255,0.3)',
-            }}
-          >
-            Confirm
-          </button>
+          <PrimaryButton label="Confirm" onClick={handleConfirm} />
         </div>
       </div>
     </>

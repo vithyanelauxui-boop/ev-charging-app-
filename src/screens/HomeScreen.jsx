@@ -142,7 +142,7 @@ export default function HomeScreen() {
             >
               {timeSlot}
             </span>
-            <img src={EditSvg} alt="edit" className="w-3.5 h-3.5 object-contain opacity-70" />
+            <img src={EditSvg} alt="edit" className="w-3.5 h-3.5 object-contain" style={{ filter: 'brightness(0) saturate(100%)' }} />
           </button>
         </div>
 

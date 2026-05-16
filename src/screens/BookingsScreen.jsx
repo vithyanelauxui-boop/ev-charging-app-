@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import ChargerImg from '../../Assets/charger image.png'
 import ScooterIcon from '../../Assets/scooter.svg'
-import FlashIcon from '../../Assets/Flash.svg'
 import EditIcon from '../../Assets/edit.svg'
+import PrimaryButton from '../components/PrimaryButton'
 
 const TIME_SLOTS = [
   '5:00-6:00 PM',
@@ -75,7 +75,7 @@ function BottomSheet({ visible, onClose, title, children }) {
   )
 }
 
-export default function BookingsScreen({ onBack }) {
+export default function BookingsScreen({ onBack, onBookSlot }) {
   const [date, setDate] = useState('Apr 17')
   const [timeSlot, setTimeSlot] = useState('5:30-6:30 PM')
   const [showDatePicker, setShowDatePicker] = useState(false)
@@ -109,13 +109,13 @@ export default function BookingsScreen({ onBack }) {
         </div>
 
         {/* Header */}
-        <div className="flex items-center gap-3 px-4 pt-4 pb-2">
+        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '0.5rem', padding: '1rem' }}>
           <button onClick={onBack} className="w-8 h-8 flex items-center justify-center active:scale-95 transition-transform shrink-0">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M5 12l7 7M5 12l7-7"/>
             </svg>
           </button>
-          <p className="text-[24px] font-medium text-[#141414] tracking-[-0.12px] leading-[24px]" style={{ fontFamily: 'Geist, sans-serif' }}>
+          <p style={{ margin: 0, fontFamily: 'Geist, sans-serif', fontSize: '1.0625rem', fontWeight: 600, color: '#141414', letterSpacing: '-0.003rem' }}>
             Slot Booking
           </p>
         </div>
@@ -166,19 +166,17 @@ export default function BookingsScreen({ onBack }) {
                   <p className="text-[14px] font-medium tracking-[-0.07px] leading-[20px]" style={{ color: 'rgba(0,0,0,0.65)', fontFamily: 'Geist, sans-serif' }}>
                     Block C – Slot 3
                   </p>
-                  <div className="flex items-center gap-1 flex-wrap">
-                    <span className="h-[24px] inline-flex items-center px-[8px] rounded-[4px] text-[12px] font-medium leading-none" style={{ background: '#d9f8da', color: '#013f17', fontFamily: 'Geist, sans-serif' }}>
+                  <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 4, flexWrap: 'nowrap' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', height: 20, padding: '0 8px', borderRadius: 4, background: '#DCFCE7', color: '#16A34A', fontSize: 11, fontWeight: 500, whiteSpace: 'nowrap', fontFamily: 'Geist, sans-serif' }}>
                       Available
                     </span>
-                    <DotSep />
-                    <span className="h-[24px] inline-flex items-center gap-1 text-[12px] font-medium text-[#141414] leading-none" style={{ fontFamily: 'Geist, sans-serif' }}>
-                      <img src={ScooterIcon} alt="" style={{ width: 14, height: 14, objectFit: 'contain' }} />
+                    <span style={{ color: '#6B7280', fontSize: 11, lineHeight: '20px', fontFamily: 'Geist, sans-serif' }}>·</span>
+                    <span style={{ fontSize: 11, fontWeight: 400, color: '#6B7280', lineHeight: '20px', whiteSpace: 'nowrap', fontFamily: 'Geist, sans-serif' }}>
                       3kW
                     </span>
-                    <DotSep />
-                    <span className="h-[24px] inline-flex items-center leading-none" style={{ fontFamily: 'Geist, sans-serif' }}>
-                      <span className="text-[12px] font-medium text-[#141414]">₹10</span>
-                      <span className="text-[11px] font-normal" style={{ color: 'rgba(0,0,0,0.5)' }}>/kWh</span>
+                    <span style={{ color: '#6B7280', fontSize: 11, lineHeight: '20px', fontFamily: 'Geist, sans-serif' }}>·</span>
+                    <span style={{ fontSize: 11, fontWeight: 400, color: '#6B7280', lineHeight: '20px', whiteSpace: 'nowrap', fontFamily: 'Geist, sans-serif' }}>
+                      ₹10/kWh
                     </span>
                   </div>
                 </div>
@@ -197,7 +195,7 @@ export default function BookingsScreen({ onBack }) {
                     <p className="text-[14px] font-medium tracking-[-0.07px] leading-[20px]" style={{ color: 'rgba(0,0,0,0.65)', fontFamily: 'Geist, sans-serif' }}>Date</p>
                     <div className="flex items-center gap-2">
                       <p className="text-[14px] font-medium tracking-[-0.07px] leading-[20px]" style={{ color: 'rgba(0,0,0,0.65)', fontFamily: 'Geist, sans-serif' }}>{date}</p>
-                      <img src={EditIcon} alt="edit" style={{ width: 20, height: 20, objectFit: 'contain', opacity: 0.6 }} />
+                      <img src={EditIcon} alt="edit" style={{ width: 20, height: 20, objectFit: 'contain', filter: 'brightness(0) saturate(100%)' }} />
                     </div>
                   </button>
 
@@ -211,7 +209,7 @@ export default function BookingsScreen({ onBack }) {
                     <p className="text-[14px] font-medium tracking-[-0.07px] leading-[20px]" style={{ color: 'rgba(0,0,0,0.65)', fontFamily: 'Geist, sans-serif' }}>Your Slot</p>
                     <div className="flex items-center gap-2">
                       <p className="text-[14px] font-medium tracking-[-0.07px] leading-[20px]" style={{ color: 'rgba(0,0,0,0.65)', fontFamily: 'Geist, sans-serif' }}>{timeSlot}</p>
-                      <img src={EditIcon} alt="edit" style={{ width: 20, height: 20, objectFit: 'contain', opacity: 0.6 }} />
+                      <img src={EditIcon} alt="edit" style={{ width: 20, height: 20, objectFit: 'contain', filter: 'brightness(0) saturate(100%)' }} />
                     </div>
                   </button>
 
@@ -233,34 +231,12 @@ export default function BookingsScreen({ onBack }) {
                   <div className="flex-1 h-px" style={{ background: 'linear-gradient(to left, transparent, #c0c0c0)' }} />
                 </div>
 
-                {/* Book Slot button — Figma exact style */}
-                <button
-                  className="w-full active:scale-[0.98] transition-transform"
-                  style={{
-                    background: 'rgba(113,174,255,0.41)',
-                    borderRadius: 10,
-                    padding: 2,
-                  }}
-                  onClick={() => showToast('Slot booked successfully!')}
-                >
-                  <div
-                    className="relative w-full flex items-center justify-center gap-1 overflow-hidden"
-                    style={{
-                      background: '#0121ff',
-                      borderRadius: 10,
-                      paddingTop: 10,
-                      paddingBottom: 10,
-                      paddingLeft: 12,
-                      paddingRight: 12,
-                      boxShadow: 'inset 0.292px 0.292px 0px rgba(255,255,255,0.05), inset 0px -1.167px 1.167px -0.292px #4b98ff, inset 0px 1.167px 1.167px rgba(255,255,255,0.25)',
-                    }}
-                  >
-                    <img src={FlashIcon} alt="" style={{ width: 16, height: 16, objectFit: 'contain', filter: 'brightness(0) invert(1)', flexShrink: 0 }} />
-                    <span className="text-[14px] font-semibold text-white" style={{ fontFamily: 'Geist, sans-serif' }}>
-                      Book Slot
-                    </span>
-                  </div>
-                </button>
+                {/* Book Slot button */}
+                <PrimaryButton
+                  label="Book Slot"
+                  showIcon
+                  onClick={onBookSlot}
+                />
 
               </div>
             </div>
@@ -306,7 +282,7 @@ export default function BookingsScreen({ onBack }) {
                 className="relative z-[1] rounded-b-[16px] px-3 pt-4 pb-3 flex items-center"
                 style={{ background: 'linear-gradient(to right, #b78468, #87563b)', marginTop: -8 }}
               >
-                <p className="text-[11px] font-medium text-white tracking-[-0.04px] leading-[16px] whitespace-nowrap" style={{ fontFamily: 'Geist, sans-serif' }}>
+                <p className="text-[11px] font-medium text-white tracking-[-0.04px] leading-[16px] whitespace-nowrap text-center w-full" style={{ fontFamily: 'Geist, sans-serif' }}>
                   Auto notified instantly if a slot opens, you've 5mins to confirm
                 </p>
               </div>
@@ -340,13 +316,11 @@ export default function BookingsScreen({ onBack }) {
               )}
             </button>
           ))}
-          <button
-            className="mt-3 w-full h-[52px] rounded-[14px] text-white text-[16px] font-semibold active:scale-[0.98] transition-transform"
-            style={{ background: '#2563EB', fontFamily: 'Geist, sans-serif', boxShadow: '0 4px 16px rgba(37,99,235,0.30)' }}
+          <PrimaryButton
+            label="Confirm"
+            className="mt-3"
             onClick={() => { setDate(tempDate); setShowDatePicker(false) }}
-          >
-            Confirm
-          </button>
+          />
         </div>
       </BottomSheet>
 
@@ -374,13 +348,11 @@ export default function BookingsScreen({ onBack }) {
               )}
             </button>
           ))}
-          <button
-            className="mt-3 w-full h-[52px] rounded-[14px] text-white text-[16px] font-semibold active:scale-[0.98] transition-transform"
-            style={{ background: '#2563EB', fontFamily: 'Geist, sans-serif', boxShadow: '0 4px 16px rgba(37,99,235,0.30)' }}
+          <PrimaryButton
+            label="Confirm"
+            className="mt-3"
             onClick={() => { setTimeSlot(tempSlot); setShowTimePicker(false) }}
-          >
-            Confirm
-          </button>
+          />
         </div>
       </BottomSheet>
 

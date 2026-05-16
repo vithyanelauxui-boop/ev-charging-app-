@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { STATUS_CONFIG } from '../data/chargers'
 import SoonImg from '../../Assets/Available5min_charger.jpg'
 import ChargerImg from '../../Assets/charger image.png'
+import PrimaryButton from './PrimaryButton'
 
 const SHEET_IMAGE = {
   available: ChargerImg,
@@ -94,17 +95,11 @@ export default function ChargerDetailSheet({ charger, onClose }) {
             </div>
 
             {/* Book Now button */}
-            <button
-              className="w-full h-[52px] rounded-[14px] flex items-center justify-center text-[16px] font-semibold text-white active:scale-[0.98] transition-transform"
-              style={{
-                background: charger.status === 'occupied' ? '#9ca3af' : 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-                fontFamily: 'Geist, sans-serif',
-                boxShadow: charger.status === 'occupied' ? 'none' : '0 4px 16px rgba(22,163,74,0.35)',
-              }}
+            <PrimaryButton
+              label={charger.status === 'occupied' ? 'Not Available' : 'Book Now'}
               disabled={charger.status === 'occupied'}
-            >
-              {charger.status === 'occupied' ? 'Not Available' : 'Book Now'}
-            </button>
+              showIcon={charger.status !== 'occupied'}
+            />
           </div>
         )}
       </div>
